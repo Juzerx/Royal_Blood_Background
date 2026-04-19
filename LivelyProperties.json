@@ -1,0 +1,21 @@
+{
+  "label1": {
+    "type": "label",
+    "value": "Camera"
+  },
+  "videoUse": {
+    "type": "checkbox",
+    "value": true,
+    "text": "Use Videos"
+  },
+  "UseTrackTitle":{
+    "type": "checkbox",
+    "value": false,
+    "text": "Use Track Title"
+  },
+  "UseArtist":{
+    "type": "checkbox",
+    "value": false,
+    "text": "Use Artist To Title"
+  }
+}

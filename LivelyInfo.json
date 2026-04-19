@@ -1,0 +1,15 @@
+{
+  "AppVersion": "2.0.6.0",
+  "Title": "Royal blood Typhoons dynamic",
+  "Thumbnail": "Royal blood album.jpg",
+  "Desc": "Shows royal blood tracks",
+  "Author": "Juzerx",
+  "Contact": "https://github.com/Juzerx",
+  "Type": 1,
+  "FileName": "index.html",
+  "Arguments": "--audio --system-nowplaying",
+  "IsAbsolutePath": false,
+  "Id": null,
+  "Tags": null,
+  "Version": 0
+}

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>three.js webgl</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
+    <style>
+        @import url("https://use.typekit.net/luu4sns.css");
+        @font-face {
+            font-family: mongoose, sans-serif;
+            font-weight: 700;
+            font-style: normal;
+            src: url(https://use.typekit.net/luu4sns.css);
+        }
+        
+        @font-face {
+            font-family: "univers";
+            src: url("./fonts/univers.woff");
+        }
+
+
+        @property --gradientColor1 {
+        syntax: "<color>";
+        initial-value: #2d2d2d;
+        inherits: false;
+        }
+
+        @property --gradientColor2 {
+        syntax: "<color>";
+        initial-value: #000000;
+        inherits: false;
+        }
+
+        body {
+        /* transition only works with css custom property */
+            background: radial-gradient(var(--gradientColor1), var(--gradientColor2));
+            transition: --gradientColor1 3s, --gradientColor2 3s;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        #overlayVideo {
+            display: block;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 2;
+            opacity: 0;
+            transition: opacity 1s;
+            object-fit: cover;
+        }
+        #bgVideo {
+            z-index: 1;
+        }
+        #title {
+            font-family: mongoose, sans-serif;
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            text-align: center;
+            font-size: 120px;
+            opacity: 1;
+            transition: opacity 1s;
+            color: white;
+            transform: translateY(-50%) scale(1);
+            z-index: 3;
+            letter-spacing: 100px;
+            text-indent: 100px;
+            will-change: transform;
+            text-shadow:  0 0 .1cm white;
+            transform-origin: center;
+            text-transform: uppercase;
+        }
+        #testeo {
+            font-size: 50px;
+            color: white;
+            z-index: 3;
+            transform: translateY(-50%) scale(1);
+            position: absolute;
+            top:75%;
+            width: 100%;
+            text-align: center;
+            font-size: 120px;
+
+            display: none;
+        }
+        #debugBtn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 9999;
+            padding: 10px 15px;
+            background: black;
+            color: white;
+            border: 1px solid white;
+            cursor: pointer;
+            display: none;
+        }
+            </style>
+        </head>
+            <body>
+                <!-- Background video -->
+                <video id="bgVideo" autoplay muted loop>
+                    <source src="background.mp4" type="video/mp4">
+                </video>
+
+                <!-- Special overlay video -->
+                <video id="overlayVideo" muted></video>
+
+                <!-- Text -->
+                <div id="title" style="cursor: default;">ROYAL&VeryThinSpace;BLOOD</div>
+                </body>
+
+                                                    <div id="testeo">cancion?</div>
+
+                <button id="debugBtn">TEST VIDEO</button>
+
+            <script src="/script.js"></script>
+        </html>
