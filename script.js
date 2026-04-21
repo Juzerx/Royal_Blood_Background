@@ -1,14 +1,28 @@
                     let currentSong = "";
                     lastTriggerTime = 0;
                     let overlayActive = false;
-                    let interval = 40000; // every 30 seconds
-                    let overlayDuration = 10000; // 5 seconds visible
+                    let interval = 40000;
+                    let overlayDuration = 10000;
                     let useVideos = true;
                     let useArtist = false;
                     let useTrack = false;
 
-                    tester = document.getElementById("testeo");
+                    //set settings
+                    function livelyPropertyListener(name, val) {
+                        switch(name){
+                            case "videoUse":
+                                useVideos = val ? true : false;
+                            break;
+                            case "UseTrackTitle":
+                                useTrack = val ? true : false;
+                            break;
+                            case "UseArtist":
+                                useArtist = val ? true : false;
+                            break;
+                        }
+                    }
 
+                    tester = document.getElementById("testeo");
                     const overlays = {
                         "Mad Visions": "videos/madvisions.mp4",
                         "Who Needs Friends": "videos/WhoNeedsFriends.mp4",
@@ -21,17 +35,20 @@
 
                     //get name of track
                     function livelyCurrentTrack(data) {
+                        
                         let obj = JSON.parse(data);
                         if (!obj) {
                             currentSong = "";
                             return;
                         };
+
                         const title = document.getElementById("title");
                                                 
                         if(currentSong !== obj.Title) {
+                            currentSong = obj.Title;
                             if(useTrack == true) title.innerText = obj.Title;
                             if(useArtist == true) title.innerText = obj.Artist;
-                            
+                            tester.innerText = currentSong;
                             if(overlays[currentSong] != null){
                                 lastTriggerTime = Date.now() - (interval - 10000);
                                 tester.style.color = "red";
@@ -56,7 +73,7 @@
                     let kickVisual = 0;
 
                     function livelyAudioListener(audioArray) {
-                        tester.innerText = Date.now() - lastTriggerTime;
+                        //tester.innerText = Date.now() - lastTriggerTime;
 
 
                         let bass = audioArray.slice(0, 10); // first 10 = bass
@@ -76,8 +93,8 @@
 
                         let total = energy + kick;
                         baseScale = mapRangeUnclamped(total, 0, 70, 1, 1.2);
-                        let scale = mapRangeUnclamped(total, 0, 70, 1, 1.05);
-                        let stretch = mapRangeUnclamped(total, 0, 70, 1, 1.05);
+                        // let scale = mapRangeUnclamped(total, 0, 70, 1, 1.05);
+                        // let stretch = mapRangeUnclamped(total, 0, 70, 1, 1.05);
 
                         // aplicar (sin glitch)
                         // title.style.transform = `
@@ -113,19 +130,7 @@
                     }
 
                     //flashings
-                    function livelyPropertyListener(name, val) {
-                        switch(name){
-                            case "videoUse":
-                                useVideos = val;
-                            break;
-                            case "UseTrackTitle":
-                                useTrack = val;
-                            break;
-                            case "UseArtist":
-                                useArtist = val;
-                            break;
-                        }
-                    }
+
 
                     function playOverlay(src) {
                         const video = document.getElementById("overlayVideo");
@@ -162,8 +167,10 @@
 
                         let now = Date.now();
 
+                        tester.innerText = "funcionando";
 
                         if (!overlayActive && (lastTriggerTime === 0 || now - lastTriggerTime > interval) && useVideos == true) {
+
                             playOverlay(overlays[currentSong]);
                             lastTriggerTime = now;
                         }
